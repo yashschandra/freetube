@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';" />
+    <title>Freetube</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="toolbar" aria-label="Browser navigation">
+      <div class="brand">Freetube</div>
+      <nav class="navigation" aria-label="Navigation controls">
+        <button id="back" type="button" title="Back (Alt+Left)" aria-label="Back">← <span>Back</span></button>
+        <button id="forward" type="button" title="Forward (Alt+Right)" aria-label="Forward">→ <span>Forward</span></button>
+        <button id="reload" type="button" title="Reload (Ctrl+R)" aria-label="Reload">↻ <span>Reload</span></button>
+      </nav>
+      <div class="privacy-pill"><span></span> Private video sessions</div>
+    </header>
+    <script src="renderer.js"></script>
+  </body>
+</html>
