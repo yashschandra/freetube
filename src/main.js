@@ -187,6 +187,20 @@ function installApplicationMenu() {
       { label: 'Reload', accelerator: 'CommandOrControl+R', click: () => navigate('reload') }
     ])
   }));
+  menu.append(new MenuItem({
+    label: 'Developer',
+    submenu: Menu.buildFromTemplate([
+      {
+        label: 'Inspect YouTube',
+        accelerator: process.platform === 'darwin' ? 'Command+Alt+I' : 'Control+Shift+I',
+        click: () => {
+          if (activeView && !activeView.webContents.isDestroyed()) {
+            activeView.webContents.openDevTools({ mode: 'detach' });
+          }
+        }
+      }
+    ])
+  }));
   Menu.setApplicationMenu(menu);
 }
 

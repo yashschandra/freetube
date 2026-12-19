@@ -5,6 +5,46 @@ window.addEventListener('load', () => {
   pageLoaded = true;
 }, { once: true });
 
+function watchConsentDialog() {
+  let clickedDialog = null;
+  let checkScheduled = false;
+
+  function rejectConsent() {
+    checkScheduled = false;
+    const dialog = document.querySelector('tp-yt-paper-dialog[aria-labelledby="cb-header"]');
+    if (!dialog || !dialog.getClientRects().length) {
+      clickedDialog = null;
+      return;
+    }
+    if (clickedDialog === dialog) return;
+
+    const rejectButton = dialog.querySelector(
+      'button[aria-label="Reject the use of cookies and other data for the purposes described"]'
+    );
+    if (!rejectButton || rejectButton.disabled || rejectButton.getAttribute('aria-disabled') === 'true') return;
+
+    clickedDialog = dialog;
+    rejectButton.click();
+  }
+
+  function scheduleCheck() {
+    if (checkScheduled) return;
+    checkScheduled = true;
+    requestAnimationFrame(rejectConsent);
+  }
+
+  new MutationObserver(scheduleCheck).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['hidden', 'style', 'aria-hidden', 'aria-disabled']
+  });
+  scheduleCheck();
+}
+
+if (document.documentElement) watchConsentDialog();
+else document.addEventListener('DOMContentLoaded', watchConsentDialog, { once: true });
+
 function videoUrlFrom(href) {
   try {
     const url = new URL(href, location.href);
